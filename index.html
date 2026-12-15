@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark" data-accent="violet">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0721">
+<meta name="color-scheme" content="dark light">
+<title>{{if .subTitle}}{{.subTitle}}{{else}}اشتراک من{{end}}</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<style>
+@font-face{
+  font-family:"Vazirmatn";
+  src:url("https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn%5Bwght%5D.woff2") format("woff2-variations");
+  font-weight:100 900;font-style:normal;font-display:swap;
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js"></script>
+<style>
+/* ============ Design tokens ============ */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --acc:#8b5cf6;--acc-2:#d946ef;--acc-3:#6366f1;
+  --acc-soft:rgba(139,92,246,.14);--acc-glow:rgba(139,92,246,.45);
+  --bg:#0b0721;--bg-2:#120a33;
+  --surface:rgba(255,255,255,.045);--surface-2:rgba(255,255,255,.075);
+  --stroke:rgba(255,255,255,.09);--stroke-strong:rgba(255,255,255,.16);
+  --tx:#f4f2ff;--tx-2:#c6c0ea;--tx-3:#8f88c4;
+  --ok:#34d399;--warn:#fbbf24;--bad:#fb7185;
+  --nav:rgba(18,12,48,.72);
+  --shadow:0 24px 48px -18px rgba(0,0,0,.55),0 4px 14px -6px rgba(0,0,0,.4);
+  --r-lg:28px;--r-md:20px;--r-sm:14px;
+  --ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);
+  --font:"Vazirmatn",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+}
+html[data-accent="blue"]{--acc:#0ea5e9;--acc-2:#2563eb;--acc-3:#22d3ee;--acc-soft:rgba(14,165,233,.14);--acc-glow:rgba(14,165,233,.45)}
+html[data-accent="emerald"]{--acc:#10b981;--acc-2:#059669;--acc-3:#2dd4bf;--acc-soft:rgba(16,185,129,.14);--acc-glow:rgba(16,185,129,.45)}
+html[data-accent="rose"]{--acc:#ec4899;--acc-2:#f43f5e;--acc-3:#a855f7;--acc-soft:rgba(236,72,153,.14);--acc-glow:rgba(236,72,153,.45)}
+html[data-accent="amber"]{--acc:#f59e0b;--acc-2:#f97316;--acc-3:#ef4444;--acc-soft:rgba(245,158,11,.15);--acc-glow:rgba(245,158,11,.45)}
+html[data-theme="light"]{
+  --bg:#eef0ff;--bg-2:#e2e4ff;
+  --surface:rgba(255,255,255,.66);--surface-2:rgba(255,255,255,.9);
+  --stroke:rgba(30,20,90,.09);--stroke-strong:rgba(30,20,90,.16);
+  --tx:#191243;--tx-2:#4c4480;--tx-3:#7d76ad;
+  --nav:rgba(255,255,255,.78);
+  --shadow:0 24px 44px -20px rgba(60,40,160,.28),0 4px 14px -8px rgba(60,40,160,.18);
+}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100dvh;color:var(--tx);font-family:var(--font);
+  font-size:15px;line-height:1.75;font-weight:450;letter-spacing:-.01em;
+  font-variation-settings:"wght" 450;
+  background:
+    radial-gradient(1100px 620px at 85% -12%,var(--acc-glow),transparent 60%),
+    radial-gradient(900px 560px at -10% 22%,rgba(99,102,241,.28),transparent 60%),
+    linear-gradient(180deg,var(--bg-2),var(--bg) 46%);
+  background-attachment:fixed;
+  transition:background .5s var(--ease),color .35s var(--ease);
+  overflow-x:hidden;
+}
+::selection{background:var(--acc);color:#fff}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:10px}
+svg{display:block}
+.num{font-variant-numeric:tabular-nums;letter-spacing:0}
+.ltr{direction:ltr;unicode-bidi:isolate}
+
+/* ambient decor */
+.orb{position:fixed;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0;opacity:.55;animation:drift 16s ease-in-out infinite alternate}
+.orb.a{width:340px;height:340px;background:var(--acc);top:-120px;inset-inline-end:-90px}
+.orb.b{width:280px;height:280px;background:var(--acc-3);bottom:6%;inset-inline-start:-130px;animation-delay:-7s;opacity:.35}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-34px,42px) scale(1.12)}}
+.grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+
+.wrap{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:18px 18px 128px}
+@media(min-width:960px){.wrap{max-width:880px}.home-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}.home-grid .card{margin:0 0 16px}}
+
+/* ============ Header ============ */
+header{display:flex;align-items:center;justify-content:space-between;padding:6px 2px 2px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:46px;height:46px;flex:none;border-radius:15px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(140deg,var(--acc-3),var(--acc) 48%,var(--acc-2));
+  box-shadow:0 12px 26px -8px var(--acc-glow),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -8px 16px rgba(0,0,0,.18)}
+.brand b{font-size:17px;font-weight:800;font-variation-settings:"wght" 800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{display:block;color:var(--tx-3);font-size:11.5px;font-weight:600;line-height:1.4}
+.h-actions{display:flex;gap:8px}
+.icon-btn{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;color:var(--tx-2);
+  background:var(--surface);border:1px solid var(--stroke);backdrop-filter:blur(14px);
+  transition:transform .25s var(--spring),color .2s,border-color .2s}
+.icon-btn:hover{color:var(--tx);border-color:var(--stroke-strong)}
+.icon-btn:active{transform:scale(.92)}
+.icon-btn .spin{animation:spin .8s var(--ease)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ============ Type ============ */
+h1{font-size:clamp(26px,6vw,32px);font-weight:850;font-variation-settings:"wght" 850;line-height:1.3;letter-spacing:-.02em;margin:22px 2px 2px}
+.lede{color:var(--tx-3);margin:0 2px 18px;font-size:13.5px;font-weight:550}
+h2{font-size:15.5px;font-weight:800;font-variation-settings:"wght" 800;margin:0;letter-spacing:-.01em}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.card-head .hint{color:var(--tx-3);font-size:12px;font-weight:600}
+
+/* ============ Cards ============ */
+.card{position:relative;border-radius:var(--r-lg);padding:20px;margin:0 0 16px;
+  background:linear-gradient(165deg,var(--surface-2),var(--surface));
+  border:1px solid var(--stroke);box-shadow:var(--shadow);backdrop-filter:blur(18px) saturate(1.3)}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.09),transparent 34%)}
+html[data-theme="light"] .card::before{background:linear-gradient(180deg,rgba(255,255,255,.75),transparent 40%)}
+.rise{animation:rise .7s var(--ease) both;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.99)}to{opacity:1;transform:none}}
+
+/* status pill */
+.pill{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:99px;
+  font-size:12px;font-weight:750;background:var(--acc-soft);color:var(--tx);
+  border:1px solid var(--stroke)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--tx-3);flex:none}
+.dot.on{background:var(--ok);box-shadow:0 0 0 0 rgba(52,211,153,.55);animation:pulse 2.2s infinite}
+.dot.off{background:var(--bad)}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+
+/* announce */
+.announce{display:flex;gap:12px;align-items:flex-start;border-color:var(--stroke-strong);
+  background:linear-gradient(140deg,var(--acc-soft),var(--surface))}
+.announce .a-ic{width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(140deg,var(--acc),var(--acc-2));box-shadow:0 8px 18px -6px var(--acc-glow)}
+.announce p{margin:2px 0 0;font-size:13.5px;color:var(--tx-2);font-weight:600}
+
+/* ============ Hero / donut ============ */
+.hero{text-align:center;padding:26px 20px 22px;overflow:hidden}
+.hero::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;left:50%;top:-230px;transform:translateX(-50%);
+  background:radial-gradient(circle,var(--acc-glow),transparent 65%);opacity:.5;pointer-events:none}
+.donut-wrap{position:relative;width:204px;height:204px;margin:6px auto 4px}
+.donut-wrap svg{width:100%;height:100%;transform:rotate(-90deg)}
+.donut-track{fill:none;stroke:var(--stroke);stroke-width:13}
+.donut-val{fill:none;stroke:url(#donutGrad);stroke-width:13;stroke-linecap:round;
+  filter:drop-shadow(0 4px 14px var(--acc-glow));
+  transition:stroke-dashoffset 1.2s var(--ease)}
+.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.donut-center .pct{font-size:44px;font-weight:900;font-variation-settings:"wght" 900;line-height:1.05;letter-spacing:-.03em}
+.donut-center .pct small{font-size:20px;font-weight:750;color:var(--tx-3)}
+.donut-center .cap{color:var(--tx-3);font-size:12px;font-weight:700}
+.remained{font-size:clamp(30px,7.5vw,38px);font-weight:900;font-variation-settings:"wght" 900;line-height:1.25;letter-spacing:-.02em;margin-top:8px}
+.remained-cap{color:var(--tx-3);font-size:13px;font-weight:650;margin-top:1px}
+.remained-cap b{color:var(--tx-2)}
+.progress{height:9px;border-radius:99px;background:var(--stroke);overflow:hidden;margin:18px 2px 8px}
+.progress i{display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--acc-3),var(--acc),var(--acc-2));
+  box-shadow:0 2px 12px var(--acc-glow);transition:width 1.2s var(--ease)}
+.progress i.hot{background:linear-gradient(90deg,var(--warn),var(--bad))}
+.progress-meta{display:flex;justify-content:space-between;color:var(--tx-3);font-size:12px;font-weight:650;padding:0 2px}
+.progress-meta b{color:var(--tx-2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;font-size:12px;font-weight:700;
+  color:var(--tx-2);background:var(--surface);border:1px solid var(--stroke)}
+.chip svg{color:var(--acc)}
+.chip.warn{color:var(--warn);border-color:rgba(251,191,36,.35)}
+.chip.bad{color:var(--bad);border-color:rgba(251,113,133,.4)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.stats .card{margin:0;padding:18px}
+.stat-ic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;margin-bottom:10px;
+  color:var(--acc);background:var(--acc-soft);border:1px solid var(--stroke)}
+.stat-v{font-size:21px;font-weight:850;font-variation-settings:"wght" 850;line-height:1.3;letter-spacing:-.01em}
+.stat-l{color:var(--tx-3);font-size:12px;font-weight:700}
+</style>
+<style>
+/* ============ Connect ============ */
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:5px;border-radius:18px;
+  background:var(--surface);border:1px solid var(--stroke)}
+.seg .thumb{position:absolute;top:5px;bottom:5px;width:calc(50% - 5px);border-radius:14px;
+  background:linear-gradient(140deg,var(--acc),var(--acc-2));
+  box-shadow:0 10px 22px -8px var(--acc-glow),inset 0 1px 0 rgba(255,255,255,.4);
+  transition:transform .45s var(--spring)}
+html[dir="rtl"] .seg .thumb{right:5px}
+html[dir="ltr"] .seg .thumb{left:5px}
+.seg[data-app="v2rayng"] .thumb,.seg[data-app="light"] .thumb,.seg[data-app="en"] .thumb{transform:translateX(-100%)}
+html[dir="ltr"] .seg[data-app="v2rayng"] .thumb,html[dir="ltr"] .seg[data-app="light"] .thumb,html[dir="ltr"] .seg[data-app="en"] .thumb{transform:translateX(100%)}
+.seg button{position:relative;z-index:1;padding:11px 8px;border-radius:14px;font-size:14.5px;font-weight:800;
+  color:var(--tx-3);transition:color .3s;display:flex;align-items:center;justify-content:center;gap:8px}
+.seg button.on{color:#fff}
+.connect-zone{display:flex;flex-direction:column;align-items:center;padding:24px 0 6px}
+.orb-btn{position:relative;width:118px;height:118px;border-radius:50%;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(150deg,var(--acc-3),var(--acc) 45%,var(--acc-2));
+  box-shadow:0 22px 44px -12px var(--acc-glow),inset 0 2px 0 rgba(255,255,255,.5),inset 0 -14px 26px rgba(0,0,0,.22);
+  transition:transform .3s var(--spring),box-shadow .3s}
+.orb-btn:hover{transform:translateY(-2px) scale(1.02)}
+.orb-btn:active{transform:scale(.95)}
+.orb-btn::before,.orb-btn::after{content:"";position:absolute;inset:0;border-radius:50%;
+  border:1.5px solid var(--acc-glow);animation:ring 2.8s var(--ease) infinite;pointer-events:none}
+.orb-btn::after{animation-delay:1.4s}
+@keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(1.45);opacity:0}}
+.orb-btn:disabled{cursor:not-allowed;filter:grayscale(.85);opacity:.55;box-shadow:none}
+.orb-btn:disabled:hover,.orb-btn:disabled:active{transform:none}
+.orb-btn:disabled::before,.orb-btn:disabled::after{animation:none;opacity:0}
+.btn:disabled{cursor:not-allowed;filter:grayscale(.7);opacity:.5}
+.connect-label.blocked{color:var(--bad)}
+.connect-label{margin-top:16px;font-size:17px;font-weight:850;font-variation-settings:"wght" 850}
+.connect-hint{color:var(--tx-3);font-size:12.5px;font-weight:600;text-align:center}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 14px;border-radius:16px;
+  font-size:13.5px;font-weight:800;color:var(--tx);text-decoration:none;
+  background:var(--surface-2);border:1px solid var(--stroke);
+  transition:transform .25s var(--spring),border-color .2s,background .2s}
+.btn:hover{border-color:var(--stroke-strong)}
+.btn:active{transform:scale(.97)}
+.btn.primary{color:#fff;border:0;background:linear-gradient(140deg,var(--acc),var(--acc-2));
+  box-shadow:0 14px 28px -10px var(--acc-glow),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn.wide{width:100%;margin-top:10px}
+.btn svg{flex:none}
+
+/* ============ Rows / details ============ */
+.row{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid var(--stroke)}
+.row:last-child{border-bottom:0;padding-bottom:2px}
+.row:first-child{padding-top:2px}
+.row .r-ic{width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;
+  color:var(--acc);background:var(--acc-soft);border:1px solid var(--stroke)}
+.row .r-tx{flex:1;min-width:0}
+.row .r-l{color:var(--tx-3);font-size:12px;font-weight:700;line-height:1.5}
+.row .r-v{font-weight:800;font-size:14.5px;line-height:1.55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:99px;font-size:12px;font-weight:800;
+  background:rgba(52,211,153,.14);color:var(--ok);border:1px solid rgba(52,211,153,.3)}
+.badge.off{background:rgba(251,113,133,.12);color:var(--bad);border-color:rgba(251,113,133,.32)}
+
+/* link + QR */
+.link-box{display:flex;gap:8px;align-items:stretch}
+.link-box input{flex:1;min-width:0;padding:13px 14px;border-radius:16px;border:1px solid var(--stroke);
+  background:var(--surface);color:var(--tx-2);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:12px;direction:ltr;text-align:left}
+.link-box input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.copy-btn{flex:none;width:50px;border-radius:16px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(140deg,var(--acc),var(--acc-2));
+  box-shadow:0 12px 24px -10px var(--acc-glow);transition:transform .25s var(--spring)}
+.copy-btn:active{transform:scale(.93)}
+.qr-zone{display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 0 4px}
+.qr-tile{background:#fff;padding:14px;border-radius:22px;line-height:0;
+  box-shadow:0 18px 36px -14px rgba(0,0,0,.45),0 0 0 1px var(--stroke)}
+.qr-tile canvas,.qr-tile img{width:196px;height:196px;border-radius:8px}
+.qr-cap{color:var(--tx-3);font-size:12.5px;font-weight:650;text-align:center}
+
+/* configs */
+.search{display:flex;align-items:center;gap:9px;padding:11px 14px;border-radius:16px;margin-bottom:8px;
+  background:var(--surface);border:1px solid var(--stroke);color:var(--tx-3)}
+.search input{flex:1;min-width:0;background:none;border:0;color:var(--tx);font-family:inherit;font-size:13.5px;font-weight:600}
+.search input:focus{outline:none}
+.search input::placeholder{color:var(--tx-3)}
+.cfg{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid var(--stroke)}
+.cfg:last-child{border-bottom:0}
+.proto{flex:none;min-width:52px;text-align:center;padding:5px 8px;border-radius:10px;font-size:10.5px;font-weight:850;
+  letter-spacing:.04em;color:#fff;background:linear-gradient(140deg,var(--acc-3),var(--acc));direction:ltr}
+.cfg .c-tx{flex:1;min-width:0}
+.cfg .c-name{font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.6}
+.cfg .c-sub{color:var(--tx-3);font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:left;line-height:1.5}
+html[dir="rtl"] .cfg .c-sub{text-align:right}
+.mini-btn{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:var(--acc);
+  background:var(--acc-soft);border:1px solid var(--stroke);transition:transform .25s var(--spring)}
+.mini-btn:active{transform:scale(.9)}
+.empty{text-align:center;padding:34px 16px;color:var(--tx-3)}
+.empty .e-ic{width:72px;height:72px;margin:0 auto 14px;border-radius:24px;display:grid;place-items:center;
+  color:var(--tx-3);background:var(--surface);border:1px dashed var(--stroke-strong)}
+.empty b{color:var(--tx-2);display:block;font-size:15px;margin-bottom:2px}
+.empty p{margin:0;font-size:13px;font-weight:600}
+
+/* settings */
+.swatches{display:flex;gap:12px;flex-wrap:wrap}
+.sw{width:46px;height:46px;border-radius:50%;position:relative;display:grid;place-items:center;color:#fff;
+  box-shadow:0 10px 20px -8px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.45);
+  transition:transform .3s var(--spring)}
+.sw:hover{transform:scale(1.1)}
+.sw:active{transform:scale(.94)}
+.sw svg{opacity:0;transform:scale(.5);transition:.3s var(--spring)}
+.sw.on svg{opacity:1;transform:scale(1)}
+.sw.on{box-shadow:0 0 0 3px var(--bg),0 0 0 5.5px currentColor,0 10px 20px -8px rgba(0,0,0,.45)}
+
+/* ============ Bottom nav ============ */
+nav{position:fixed;z-index:30;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+  width:min(484px,calc(100% - 28px));display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:7px;
+  border-radius:26px;background:var(--nav);border:1px solid var(--stroke-strong);
+  backdrop-filter:blur(22px) saturate(1.5);box-shadow:0 24px 48px -16px rgba(0,0,0,.55)}
+nav button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:9px 2px 7px;border-radius:19px;color:var(--tx-3);font-size:11.5px;font-weight:800;
+  transition:color .3s}
+nav button svg{transition:transform .35s var(--spring)}
+nav button:active svg{transform:scale(.85)}
+nav button.on{color:#fff;background:linear-gradient(140deg,var(--acc),var(--acc-2));
+  box-shadow:0 12px 24px -10px var(--acc-glow),inset 0 1px 0 rgba(255,255,255,.4)}
+nav button.on svg{transform:translateY(-1px)}
+nav .n-badge{position:absolute;top:7px;inset-inline-end:calc(50% - 20px);width:8px;height:8px;border-radius:50%;
+  background:var(--bad);box-shadow:0 0 0 2.5px var(--nav)}
+
+/* pages */
+.page{display:none}
+.page.on{display:block;animation:pageIn .5s var(--ease) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* toast */
+.toast{position:fixed;z-index:50;top:calc(16px + env(safe-area-inset-top));left:50%;
+  transform:translate(-50%,-90px);display:flex;align-items:center;gap:9px;
+  padding:12px 20px 12px 16px;border-radius:99px;font-size:13.5px;font-weight:800;color:#fff;
+  background:rgba(16,12,40,.88);border:1px solid var(--stroke-strong);
+  backdrop-filter:blur(18px);box-shadow:0 20px 40px -14px rgba(0,0,0,.6);
+  transition:transform .5s var(--spring);max-width:calc(100% - 32px);text-align:center}
+html[dir="rtl"] .toast{padding:12px 16px 12px 20px}
+.toast.show{transform:translate(-50%,0)}
+.toast .t-ic{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(140deg,var(--ok),#059669)}
+
+/* skeleton */
+.skeleton{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;justify-content:center;
+  transition:opacity .55s var(--ease)}
+.skeleton.done{opacity:0;pointer-events:none}
+.sk-wrap{width:min(520px,100%);padding:24px 18px}
+.sk{border-radius:var(--r-lg);margin-bottom:16px;position:relative;overflow:hidden;
+  background:var(--surface);border:1px solid var(--stroke)}
+.sk::after{content:"";position:absolute;inset:0;transform:translateX(-100%);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.09),transparent);
+  animation:shimmer 1.3s infinite}
+@keyframes shimmer{to{transform:translateX(100%)}}
+
+.footer-note{text-align:center;color:var(--tx-3);font-size:11.5px;font-weight:600;margin-top:22px}
+.footer-note .num{color:var(--tx-2)}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+
+<style>
+/* ===== Premium motion layer ===== */
+body::before{content:"";position:fixed;inset:-40%;z-index:0;pointer-events:none;opacity:.55;
+ background:conic-gradient(from 0deg at 50% 50%,transparent,var(--acc-soft),transparent 28%,transparent,var(--acc-soft),transparent 72%);
+ animation:auroraSpin 36s linear infinite;will-change:transform}
+@keyframes auroraSpin{to{transform:rotate(360deg)}}
+.orb.c{width:190px;height:190px;background:var(--acc-2);top:38%;inset-inline-end:-110px;animation:drift2 13s ease-in-out infinite alternate;opacity:.32}
+.orb.d{width:130px;height:130px;background:var(--acc-3);top:12%;inset-inline-start:6%;animation:drift3 10s ease-in-out infinite alternate;opacity:.28}
+@keyframes drift2{from{transform:translate(0,0) scale(1)}to{transform:translate(46px,-58px) scale(1.22)}}
+@keyframes drift3{from{transform:translate(0,0)}to{transform:translate(-28px,64px) scale(.86)}}
+.logo{animation:logoFloat 4.5s ease-in-out infinite}
+@keyframes logoFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-3deg)}}
+.card{transition:transform .45s var(--spring),border-color .3s,box-shadow .45s;transform-style:preserve-3d}
+@media(hover:hover){.card:hover{transform:translateY(-3px);border-color:var(--stroke-strong);
+ box-shadow:var(--shadow),0 18px 44px -18px var(--acc-glow)}}
+.rise{animation:riseIn .85s var(--spring) both;animation-delay:calc(var(--i,0)*90ms)}
+@keyframes riseIn{from{opacity:0;transform:translateY(26px) scale(.965);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+.page.on{animation:pageIn2 .55s var(--spring) both}
+@keyframes pageIn2{from{opacity:0;transform:translateY(18px) scale(.985);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+.page.on .card,.page.on .stats .card{animation:riseIn .7s var(--spring) both}
+.page.on .card:nth-of-type(2){animation-delay:70ms}.page.on .card:nth-of-type(3){animation-delay:140ms}
+.donut-val{animation:donutGlow 3s ease-in-out infinite}
+@keyframes donutGlow{0%,100%{filter:drop-shadow(0 4px 12px var(--acc-glow))}50%{filter:drop-shadow(0 4px 24px var(--acc-glow))}}
+.donut-wrap::after{content:"";position:absolute;inset:14px;border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle,var(--acc-soft),transparent 68%);animation:haloPulse 3.2s ease-in-out infinite}
+@keyframes haloPulse{0%,100%{transform:scale(.94);opacity:.55}50%{transform:scale(1.06);opacity:1}}
+.progress i{position:relative;overflow:hidden;background-size:200% 100%;animation:barFlow 2.6s linear infinite}
+@keyframes barFlow{to{background-position:-200% 0}}
+.progress i::after{content:"";position:absolute;inset:0;
+ background:repeating-linear-gradient(115deg,rgba(255,255,255,.28) 0 10px,transparent 10px 20px);
+ animation:stripes .9s linear infinite}
+@keyframes stripes{to{transform:translateX(24px)}}
+.pill,.chip{animation:chipFloat 5s ease-in-out infinite}
+.chip:nth-child(2){animation-delay:-2.5s}
+@keyframes chipFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.btn,.copy-btn,.mini-btn,.icon-btn{position:relative;overflow:hidden}
+.btn::after,.copy-btn::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-70%;pointer-events:none;
+ background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:skewX(-18deg);
+ transition:left .65s var(--ease)}
+.btn:hover::after,.copy-btn:hover::after,.btn:active::after{left:125%}
+.btn.primary{background-size:180% 180%;animation:gradShift 5s ease infinite}
+@keyframes gradShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.orb-btn{animation:orbBreathe 3s ease-in-out infinite}
+.orb-btn:disabled{animation:none}
+@keyframes orbBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.orb-btn:hover{animation:none;transform:translateY(-2px) scale(1.045)}
+.ripple{position:absolute;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.45);
+ transform:translate(-50%,-50%) scale(0);animation:rippleGo .65s var(--ease) forwards;z-index:2}
+@keyframes rippleGo{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+nav{animation:navIn .8s var(--spring) .25s both}
+@keyframes navIn{from{opacity:0;transform:translate(-50%,34px) scale(.94)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+nav button.on{animation:navPop .5s var(--spring)}
+@keyframes navPop{0%{transform:scale(.9)}55%{transform:scale(1.07)}100%{transform:scale(1)}}
+nav button.on svg{animation:iconBounce .55s var(--spring)}
+@keyframes iconBounce{0%{transform:translateY(2px) scale(.85)}55%{transform:translateY(-4px) scale(1.12)}100%{transform:translateY(-1px) scale(1)}}
+.toast{transform:translate(-50%,-110px) scale(.9);opacity:0;transition:transform .55s var(--spring),opacity .35s}
+.toast.show{transform:translate(-50%,0) scale(1);opacity:1}
+.toast.show .t-ic{animation:checkPop .55s var(--spring)}
+@keyframes checkPop{0%{transform:scale(.4) rotate(-30deg)}60%{transform:scale(1.25) rotate(6deg)}100%{transform:scale(1) rotate(0)}}
+.sk::after{animation:shimmer 1.05s ease-in-out infinite;
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent)}
+.cfg,.row{transition:transform .3s var(--spring),background .3s;border-radius:14px}
+@media(hover:hover){.cfg:hover{transform:translateX(-4px)}html[dir=ltr] .cfg:hover{transform:translateX(4px)}}
+.proto{position:relative;overflow:hidden}
+.sw.on{animation:swPop .5s var(--spring)}
+@keyframes swPop{0%{transform:scale(.85)}55%{transform:scale(1.16)}100%{transform:scale(1)}}
+.seg .thumb{background-size:180% 180%;animation:gradShift 5s ease infinite}
+#particles{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
+.particle{position:absolute;border-radius:50%;pointer-events:none;will-change:transform,opacity;
+ animation:particleFly var(--dur,.9s) cubic-bezier(.17,.84,.44,1) forwards}
+@keyframes particleFly{0%{transform:translate(-50%,-50%) scale(1);opacity:1}
+ 100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.15) rotate(220deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){
+ body::before,.orb,.logo,.pill,.chip,.orb-btn,.donut-val,.donut-wrap::after,.progress i,.progress i::after,nav,nav button.on,nav button.on svg,.btn.primary,.seg .thumb{animation:none!important}
+ #particles{display:none!important}.btn::after,.copy-btn::after{display:none}
+}
+</style>
+</head>
+<body>
+<div class="orb a" aria-hidden="true"></div>
+<div class="orb b" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="orb c" aria-hidden="true"></div>
+<div class="orb d" aria-hidden="true"></div>
+<div id="particles" aria-hidden="true"></div>
+
+<div class="skeleton" id="skeleton" aria-hidden="true">
+  <div class="sk-wrap">
+    <div class="sk" style="height:52px;border-radius:16px"></div>
+    <div class="sk" style="height:340px"></div>
+    <div class="sk" style="height:110px"></div>
+    <div class="sk" style="height:230px"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span class="t-ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+  <span id="toastTx"></span>
+</div>
+
+<div class="wrap">
+<header>
+  <div class="brand">
+    <span class="logo" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span>
+    <span>
+      <b>{{if .subTitle}}{{.subTitle}}{{else}}WantedX{{end}}</b>
+      <small data-i18n="brandSub">اشتراک اینترنت شما</small>
+    </span>
+  </div>
+  <div class="h-actions">
+    <button class="icon-btn" id="refreshBtn" data-i18n-aria="refresh" aria-label="به‌روزرسانی">
+      <svg id="refreshIc" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+    </button>
+    <button class="icon-btn" id="themeBtn" data-i18n-aria="theme" aria-label="تم">
+      <svg id="themeIc" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ================= HOME ================= -->
+<main class="page on" id="p-home">
+  <h1 data-i18n="homeTitle">اشتراک من</h1>
+  <p class="lede" data-i18n="homeLede">وضعیت حجم و اتصال شما، زنده و لحظه‌ای</p>
+
+  {{if .announce}}
+  <div class="card announce rise" style="--i:0">
+    <span class="a-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-7v16L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
+    <p>{{.announce}}</p>
+  </div>
+  {{end}}
+
+  <div class="home-grid">
+  <div>
+  <section class="card hero rise" style="--i:1" aria-label="usage">
+    <span class="pill"><span class="dot {{if .isOnline}}on{{end}}" id="onlineDot"></span><span id="onlineTx"></span><span aria-hidden="true" id="pillSep">·</span><span id="enabledTx"></span></span>
+
+    <div class="donut-wrap">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <defs>
+          <linearGradient id="donutGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:var(--acc-3)"/>
+            <stop offset="52%" style="stop-color:var(--acc)"/>
+            <stop offset="100%" style="stop-color:var(--acc-2)"/>
+          </linearGradient>
+        </defs>
+        <circle class="donut-track" cx="100" cy="100" r="86"/>
+        <circle class="donut-val" id="ring" cx="100" cy="100" r="86" stroke-dasharray="540.35" stroke-dashoffset="540.35"/>
+      </svg>
+      <div class="donut-center">
+        <div class="pct num"><span id="pct">0</span><small>%</small></div>
+        <div class="cap" data-i18n="usedCap">مصرف‌شده</div>
+      </div>
+    </div>
+
+    <div class="remained num" id="remained">{{.remained}}</div>
+    <div class="remained-cap"><span data-i18n="remainingOf">حجم باقی‌مانده از</span> <b class="num" id="total">{{.total}}</b></div>
+
+    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar"><i id="barFill"></i></div>
+    <div class="progress-meta">
+      <span><span data-i18n="used">مصرف‌شده</span>: <b class="num" id="used">{{.used}}</b></span>
+      <span id="daysLeft"></span>
+    </div>
+
+    <div class="chips">
+      <span class="chip" id="expireChip">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>
+        <span id="expireTx">—</span>
+      </span>
+      <span class="chip">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 8L9 4l-3 8H2"/></svg>
+        <span data-i18n="lastOnline">آخرین آنلاین</span>: <b class="num" id="lastOnlineChip">—</b>
+      </span>
+    </div>
+  </section>
+
+  <div class="stats">
+    <section class="card rise" style="--i:2">
+      <span class="stat-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+      <div class="stat-v num" id="dl">{{.download}}</div>
+      <div class="stat-l" data-i18n="download">دانلود</div>
+    </section>
+    <section class="card rise" style="--i:3">
+      <span class="stat-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+      <div class="stat-v num" id="ul">{{.upload}}</div>
+      <div class="stat-l" data-i18n="upload">آپلود</div>
+    </section>
+  </div>
+  </div>
+
+  <section class="card rise" style="--i:4">
+    <div class="card-head">
+      <h2 data-i18n="quickConnect">اتصال سریع</h2>
+      <span class="hint" data-i18n="quickHint">با یک لمس اضافه کن</span>
+    </div>
+    <div class="seg" id="appSeg" data-app="happ" role="tablist" aria-label="app">
+      <span class="thumb" aria-hidden="true"></span>
+      <button type="button" class="on" data-app="happ" role="tab" aria-selected="true">Happ</button>
+      <button type="button" data-app="v2rayng" role="tab" aria-selected="false">v2rayNG</button>
+    </div>
+    <div class="connect-zone">
+      <button type="button" class="orb-btn" id="connectBtn" data-i18n-aria="connect" aria-label="اتصال">
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 2.5v8"/><path d="M6.3 5.6a8.5 8.5 0 1 0 11.4 0"/></svg>
+      </button>
+      <div class="connect-label" id="connectLabel"></div>
+      <div class="connect-hint" id="connectHintTx">اشتراک مستقیم داخل اپ اضافه می‌شود</div>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn" id="copySubBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span data-i18n="copyLink">کپی لینک اشتراک</span>
+      </button>
+      {{if .subSupportUrl}}
+      <a class="btn" href="{{.subSupportUrl}}" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>
+        <span data-i18n="support">پشتیبانی</span>
+      </a>
+      {{else}}
+      <button type="button" class="btn" id="shareBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+        <span data-i18n="share">اشتراک‌گذاری</span>
+      </button>
+      {{end}}
+    </div>
+  </section>
+  </div>
+</main>
+
+<!-- ================= SUBSCRIPTION ================= -->
+<main class="page" id="p-sub">
+  <h1 data-i18n="subTitle">جزئیات اشتراک</h1>
+  <p class="lede ltr num" style="font-size:12px">{{.sId}}</p>
+
+  <section class="card rise" style="--i:0">
+    <div class="row">
+      <span class="r-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5.2L12 2 4 5.2V12c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg></span>
+      <div class="r-tx"><div class="r-l" data-i18n="status">وضعیت</div></div>
+      <span class="badge {{if .enabled}}{{else}}off{{end}}" id="statusBadge"></span>
+    </div>
+    <div class="row">
+      <span class="r-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+      <div class="r-tx"><div class="r-l" data-i18n="expiry">تاریخ انقضا</div><div class="r-v num" id="expire2">—</div></div>
+      <span class="chip" id="daysChip" style="margin:0"></span>
+    </div>
+    <div class="row">
+      <span class="r-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 8L9 4l-3 8H2"/></svg></span>
+      <div class="r-tx"><div class="r-l" data-i18n="lastOnline">آخرین آنلاین</div><div class="r-v num" id="lastOnline">—</div></div>
+    </div>
+    <div class="row">
+      <span class="r-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16V4m0 0L3.5 7.5M7 4l3.5 3.5M17 8v12m0 0 3.5-3.5M17 20l-3.5-3.5"/></svg></span>
+      <div class="r-tx"><div class="r-l" data-i18n="traffic">ترافیک مصرفی</div>
+      <div class="r-v num"><span id="dl2">{{.download}}</span> <span style="color:var(--tx-3)">↓</span> · <span id="ul2">{{.upload}}</span> <span style="color:var(--tx-3)">↑</span></div></div>
+    </div>
+    <div class="row">
+      <span class="r-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
+      <div class="r-tx"><div class="r-l" data-i18n="volume">حجم</div>
+      <div class="r-v num"><span id="remained2">{{.remained}}</span> <span style="color:var(--tx-3);font-weight:650" data-i18n="ofTotal">از</span> <span id="total2">{{.total}}</span></div></div>
+    </div>
+  </section>
+
+  <section class="card rise" style="--i:1">
+    <div class="card-head"><h2 data-i18n="subLink">لینک اشتراک</h2><span class="hint" data-i18n="keepPrivate">خصوصی نگهش دار</span></div>
+    <div class="link-box">
+      <input id="subInput" readonly value="{{.subUrl}}" aria-label="subscription link">
+      <button type="button" class="copy-btn" id="copySubBtn2" data-i18n-aria="copyLink" aria-label="کپی لینک">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      </button>
+    </div>
+    <div class="qr-zone">
+      <div class="qr-tile" id="qr" aria-label="QR code"></div>
+      <div class="qr-cap" data-i18n="qrCap">با دوربین اپ اسکن کن تا اشتراک اضافه شود</div>
+      <button type="button" class="btn" id="dlQrBtn" style="padding:10px 18px">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        <span data-i18n="saveQr">ذخیره QR</span>
+      </button>
+    </div>
+    <button type="button" class="btn primary wide" data-add="happ">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      <span data-i18n="addHapp">افزودن به Happ</span>
+    </button>
+    <button type="button" class="btn primary wide" data-add="v2rayng">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      <span data-i18n="addV2ray">افزودن به v2rayNG</span>
+    </button>
+    <button type="button" class="btn wide" id="fallbackBtn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2.5" width="8" height="4" rx="1.5"/><path d="M16 4.5h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2h2"/></svg>
+      <span data-i18n="fallback">اپ باز نشد؟ کپی کن و از کلیپ‌بورد Import کن</span>
+    </button>
+    <div class="btn-row">
+      <button type="button" class="btn" id="copyJsonBtn"><span class="ltr">JSON</span><span data-i18n="copy">کپی</span></button>
+      <button type="button" class="btn" id="copyClashBtn"><span class="ltr">Clash</span><span data-i18n="copy">کپی</span></button>
+    </div>
+  </section>
+
+  <section class="card rise" style="--i:2">
+    <div class="card-head">
+      <h2><span data-i18n="configs">کانفیگ‌ها</span> <span class="num" style="color:var(--tx-3)">({{len .links}})</span></h2>
+      <span class="hint" data-i18n="tapCopy">برای کپی لمس کن</span>
+    </div>
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg>
+      <input id="cfgSearch" type="search" data-i18n-ph="searchCfg" placeholder="جستجو در کانفیگ‌ها…">
+    </label>
+    <div id="cfgList">
+    {{range $i,$link := .links}}
+    <div class="cfg" data-link="{{$link}}" data-email="{{if lt $i (len $.emails)}}{{index $.emails $i}}{{end}}">
+      <span class="proto">—</span>
+      <div class="c-tx"><div class="c-name">{{if lt $i (len $.emails)}}{{index $.emails $i}}{{else}}Config{{end}}</div><div class="c-sub">{{$link}}</div></div>
+      <button type="button" class="mini-btn cfg-copy" data-i18n-aria="copy" aria-label="کپی">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      </button>
+    </div>
+    {{else}}
+    <div class="empty">
+      <span class="e-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>
+      <b data-i18n="noCfg">کانفیگی نیست</b><p data-i18n="noCfgSub">هنوز سروری برای این اشتراک ساخته نشده</p>
+    </div>
+    {{end}}
+    </div>
+    <div class="empty" id="cfgNoResult" hidden>
+      <b data-i18n="noResult">چیزی پیدا نشد</b><p data-i18n="noResultSub">عبارت دیگری را امتحان کن</p>
+    </div>
+  </section>
+</main>
+
+<!-- ================= NOTIFICATIONS ================= -->
+<main class="page" id="p-notif">
+  <h1 data-i18n="notifTitle">اعلان‌ها</h1>
+  <p class="lede" data-i18n="notifLede">پیام‌های مهم سرویس و وضعیت اشتراک</p>
+
+  {{if .announce}}
+  <section class="card announce rise" style="--i:0">
+    <span class="a-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-7v16L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
+    <div><h2 data-i18n="announcement">اطلاعیه</h2><p>{{.announce}}</p></div>
+  </section>
+  {{else}}
+  <section class="card rise" style="--i:0">
+    <div class="empty">
+      <span class="e-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/><path d="m4 4 16 16"/></svg></span>
+      <b data-i18n="noNotif">اعلانی نیست</b><p data-i18n="noNotifSub">همه‌چیز روبه‌راه است</p>
+    </div>
+  </section>
+  {{end}}
+
+  <section class="card rise" style="--i:1">
+    <div class="card-head"><h2 data-i18n="subHealth">سلامت اشتراک</h2><span class="hint num" id="updatedAt"></span></div>
+    <div class="row">
+      <span class="r-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+      <div class="r-tx"><div class="r-l" data-i18n="expiry">تاریخ انقضا</div><div class="r-v num" id="expire3">—</div></div>
+    </div>
+    <div class="row">
+      <span class="r-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
+      <div class="r-tx"><div class="r-l" data-i18n="remainingVol">حجم باقی‌مانده</div><div class="r-v num" id="remained3">{{.remained}}</div></div>
+      <span class="badge" id="healthBadge"></span>
+    </div>
+  </section>
+
+  {{if .subSupportUrl}}
+  <a class="btn primary wide rise" style="--i:2;margin-top:0" href="{{.subSupportUrl}}" target="_blank" rel="noopener">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>
+    <span data-i18n="contactSupport">تماس با پشتیبانی</span>
+  </a>
+  {{end}}
+</main>
+
+<!-- ================= SETTINGS ================= -->
+<main class="page" id="p-set">
+  <h1 data-i18n="settingsTitle">تنظیمات</h1>
+  <p class="lede" data-i18n="settingsLede">ظاهر صفحه را به سلیقه خودت تنظیم کن</p>
+
+  <section class="card rise" style="--i:0">
+    <div class="card-head"><h2 data-i18n="appearance">ظاهر</h2></div>
+    <div class="seg" id="themeSeg" data-app="dark" role="tablist" aria-label="theme" style="margin-bottom:12px">
+      <span class="thumb" aria-hidden="true"></span>
+      <button type="button" data-theme-opt="dark" role="tab">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <span data-i18n="dark">تیره</span>
+      </button>
+      <button type="button" data-theme-opt="light" role="tab">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/></svg>
+        <span data-i18n="light">روشن</span>
+      </button>
+    </div>
+    <div class="seg" id="langSeg" data-app="fa" role="tablist" aria-label="language">
+      <span class="thumb" aria-hidden="true"></span>
+      <button type="button" data-lang-opt="fa" role="tab">فارسی</button>
+      <button type="button" data-lang-opt="en" role="tab">English</button>
+    </div>
+  </section>
+
+  <section class="card rise" style="--i:1">
+    <div class="card-head"><h2 data-i18n="accent">رنگ اصلی</h2><span class="hint" data-i18n="accentHint">روی گوشی تو ذخیره می‌شود</span></div>
+    <div class="swatches" id="swatches">
+      <button type="button" class="sw" data-accent-opt="violet" style="background:linear-gradient(140deg,#6366f1,#d946ef);color:#8b5cf6" aria-label="violet"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="sw" data-accent-opt="blue" style="background:linear-gradient(140deg,#22d3ee,#2563eb);color:#0ea5e9" aria-label="blue"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="sw" data-accent-opt="emerald" style="background:linear-gradient(140deg,#2dd4bf,#059669);color:#10b981" aria-label="emerald"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="sw" data-accent-opt="rose" style="background:linear-gradient(140deg,#a855f7,#f43f5e);color:#ec4899" aria-label="rose"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="sw" data-accent-opt="amber" style="background:linear-gradient(140deg,#f59e0b,#ef4444);color:#f59e0b" aria-label="amber"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </section>
+
+  <section class="card rise" style="--i:2">
+    <div class="card-head"><h2 data-i18n="about">درباره اشتراک</h2></div>
+    <div class="row">
+      <span class="r-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg></span>
+      <div class="r-tx"><div class="r-l" data-i18n="calendar">تقویم پنل</div><div class="r-v">{{.datepicker}}</div></div>
+    </div>
+    <div class="row">
+      <span class="r-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="3"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+      <div class="r-tx"><div class="r-l" data-i18n="subId">شناسه اشتراک</div><div class="r-v ltr num" style="font-size:12px">{{.sId}}</div></div>
+      <button type="button" class="mini-btn" id="copyIdBtn" data-i18n-aria="copy" aria-label="کپی">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <p class="footer-note"><span data-i18n="liveNote">اطلاعات هر ۱۰ ثانیه به‌روز می‌شود</span> · <span class="num" id="updatedAt2"></span></p>
+</main>
+</div>
+
+<nav aria-label="main">
+  <button type="button" class="on" data-p="p-home">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+    <span data-i18n="navHome">خانه</span>
+  </button>
+  <button type="button" data-p="p-sub">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.5 9 4.8-9 4.8-9-4.8 9-4.8z"/><path d="m3 12.3 9 4.8 9-4.8"/><path d="m3 17.1 9 4.8 9-4.8"/></svg>
+    <span data-i18n="navSub">اشتراک</span>
+  </button>
+  <button type="button" data-p="p-notif">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg>
+    {{if .announce}}<span class="n-badge" aria-hidden="true"></span>{{end}}
+    <span data-i18n="navNotif">اعلان</span>
+  </button>
+  <button type="button" data-p="p-set">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
+    <span data-i18n="navSettings">تنظیمات</span>
+  </button>
+</nav>
+
+<script>
+"use strict";
+/* ===== Panel data (Sanaei / 3x-ui template variables) ===== */
+const SUB_URL = {{printf "%q" .subUrl}};
+const SUB_JSON_URL = {{printf "%q" .subJsonUrl}};
+const SUB_CLASH_URL = {{printf "%q" .subClashUrl}};
+const SUB_ID = {{printf "%q" .sId}};
+const state = {
+  enabled: {{if .enabled}}true{{else}}false{{end}},
+  isOnline: {{if .isOnline}}true{{else}}false{{end}},
+  downloadByte: {{.downloadByte}},
+  uploadByte: {{.uploadByte}},
+  totalByte: {{.totalByte}},
+  expireSec: {{.expire}},
+  lastOnlineMs: {{.lastOnline}}
+};
+let app = "happ";
+let lang = "fa";
+
+const I18N = {
+  fa:{brandSub:"اشتراک اینترنت شما",refresh:"به‌روزرسانی",theme:"تم",
+    homeTitle:"اشتراک من",homeLede:"وضعیت حجم و اتصال شما، زنده و لحظه‌ای",
+    usedCap:"مصرف‌شده",remainingOf:"حجم باقی‌مانده از",used:"مصرف‌شده",
+    lastOnline:"آخرین آنلاین",download:"دانلود",upload:"آپلود",
+    quickConnect:"اتصال سریع",quickHint:"با یک لمس اضافه کن",connect:"اتصال",
+    connectHint:"اشتراک مستقیم داخل اپ اضافه می‌شود",copyLink:"کپی لینک اشتراک",
+    support:"پشتیبانی",share:"اشتراک‌گذاری",subTitle:"جزئیات اشتراک",
+    status:"وضعیت",expiry:"تاریخ انقضا",traffic:"ترافیک مصرفی",volume:"حجم",ofTotal:"از",
+    subLink:"لینک اشتراک",keepPrivate:"خصوصی نگهش دار",
+    qrCap:"با دوربین اپ اسکن کن تا اشتراک اضافه شود",saveQr:"ذخیره QR",
+    addHapp:"افزودن به Happ",addV2ray:"افزودن به v2rayNG",
+    fallback:"اپ باز نشد؟ کپی کن و از کلیپ‌بورد Import کن",copy:"کپی",
+    configs:"کانفیگ‌ها",tapCopy:"برای کپی لمس کن",searchCfg:"جستجو در کانفیگ‌ها…",
+    noCfg:"کانفیگی نیست",noCfgSub:"هنوز سروری برای این اشتراک ساخته نشده",
+    noResult:"چیزی پیدا نشد",noResultSub:"عبارت دیگری را امتحان کن",
+    notifTitle:"اعلان‌ها",notifLede:"پیام‌های مهم سرویس و وضعیت اشتراک",
+    announcement:"اطلاعیه",noNotif:"اعلانی نیست",noNotifSub:"همه‌چیز روبه‌راه است",
+    subHealth:"سلامت اشتراک",remainingVol:"حجم باقی‌مانده",contactSupport:"تماس با پشتیبانی",
+    settingsTitle:"تنظیمات",settingsLede:"ظاهر صفحه را به سلیقه خودت تنظیم کن",
+    appearance:"ظاهر",dark:"تیره",light:"روشن",accent:"رنگ اصلی",
+    accentHint:"روی گوشی تو ذخیره می‌شود",about:"درباره اشتراک",
+    calendar:"تقویم پنل",subId:"شناسه اشتراک",liveNote:"اطلاعات هر ۱۰ ثانیه به‌روز می‌شود",
+    navHome:"خانه",navSub:"اشتراک",navNotif:"اعلان",navSettings:"تنظیمات",
+    online:"آنلاین",userOnline:"کاربر آنلاین است",ready:"آماده برای اتصال",active:"فعال",inactive:"غیرفعال",volumeExhausted:"حجم تمام شده",inactiveHint:"این اشتراک غیرفعال است؛ برای فعال‌سازی با پشتیبانی تماس بگیر",expiredHint:"این اشتراک منقضی شده است؛ برای تمدید با پشتیبانی تماس بگیر",exhaustedHint:"حجم این اشتراک تمام شده است؛ برای افزایش حجم با پشتیبانی تماس بگیر",onlineHint:"اتصال شما همین حالا فعال است",
+    unlimited:"نامحدود",never:"—",expired:"منقضی شده",
+    connectTo:"اتصال با",copied:"کپی شد",linkCopied:"لینک اشتراک کپی شد",
+    cfgCopied:"کانفیگ کپی شد",idCopied:"شناسه کپی شد",
+    appFallback:"اگه اپ باز نشد، لینک رو کپی کن و از کلیپ‌بورد Import کن",
+    qrSaved:"QR ذخیره شد",qrFail:"QR ساخته نشد؛ لینک را کپی کن",
+    refreshed:"به‌روز شد",daysLeft:"روز مانده",lastDay:"روز آخر",
+    healthy:"سالم",lowVolume:"حجم کم",updated:"به‌روزرسانی"},
+  en:{brandSub:"Your internet subscription",refresh:"Refresh",theme:"Theme",
+    homeTitle:"My Subscription",homeLede:"Your volume and connection, live",
+    usedCap:"used",remainingOf:"Remaining of",used:"Used",
+    lastOnline:"Last online",download:"Download",upload:"Upload",
+    quickConnect:"Quick connect",quickHint:"Add with one tap",connect:"Connect",
+    connectHint:"The subscription is added straight into the app",copyLink:"Copy subscription link",
+    support:"Support",share:"Share",subTitle:"Subscription details",
+    status:"Status",expiry:"Expiry date",traffic:"Traffic used",volume:"Volume",ofTotal:"of",
+    subLink:"Subscription link",keepPrivate:"Keep it private",
+    qrCap:"Scan with the app camera to add the subscription",saveQr:"Save QR",
+    addHapp:"Add to Happ",addV2ray:"Add to v2rayNG",
+    fallback:"App did not open? Copy, then Import from clipboard",copy:"Copy",
+    configs:"Configs",tapCopy:"Tap to copy",searchCfg:"Search configs…",
+    noCfg:"No configs",noCfgSub:"No server has been created for this subscription yet",
+    noResult:"Nothing found",noResultSub:"Try a different search",
+    notifTitle:"Notifications",notifLede:"Service messages and subscription status",
+    announcement:"Announcement",noNotif:"No notifications",noNotifSub:"Everything is fine",
+    subHealth:"Subscription health",remainingVol:"Remaining volume",contactSupport:"Contact support",
+    settingsTitle:"Settings",settingsLede:"Make the page look the way you like",
+    appearance:"Appearance",dark:"Dark",light:"Light",accent:"Accent color",
+    accentHint:"Saved on your phone",about:"About this subscription",
+    calendar:"Panel calendar",subId:"Subscription ID",liveNote:"Data refreshes every 10 seconds",
+    navHome:"Home",navSub:"Subscription",navNotif:"Alerts",navSettings:"Settings",
+    online:"Online",userOnline:"User is online",ready:"Ready to connect",active:"Active",inactive:"Inactive",volumeExhausted:"Volume exhausted",inactiveHint:"This subscription is inactive; contact support to reactivate it",expiredHint:"This subscription has expired; contact support to renew it",exhaustedHint:"This subscription has run out of volume; contact support to top up",onlineHint:"Your connection is active right now",
+    unlimited:"Unlimited",never:"—",expired:"Expired",
+    connectTo:"Connect with",copied:"Copied",linkCopied:"Subscription link copied",
+    cfgCopied:"Config copied",idCopied:"ID copied",
+    appFallback:"If the app did not open, copy the link and Import from clipboard",
+    qrSaved:"QR saved",qrFail:"QR unavailable; copy the link instead",
+    refreshed:"Updated",daysLeft:"days left",lastDay:"Last day",
+    healthy:"Healthy",lowVolume:"Low volume",updated:"Updated"}
+};
+const t = k => (I18N[lang] && I18N[lang][k]) || I18N.fa[k] || k;
+const $ = id => document.getElementById(id);
+const store = {
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+};
+function buzz(ms){ try{ navigator.vibrate && navigator.vibrate(ms || 12); }catch(e){} }
+
+let toastTimer = null;
+function toast(msg){
+  $("toastTx").textContent = msg;
+  $("toast").classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>$("toast").classList.remove("show"), 2400);
+}
+async function copyText(text, msg){
+  let ok = false;
+  try{ await navigator.clipboard.writeText(text); ok = true; }
+  catch(e){
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{ ok = document.execCommand("copy"); }catch(_){}
+    ta.remove();
+  }
+  buzz();
+  toast(ok ? (msg || t("copied")) : text);
+  return ok;
+}
+
+function fmtDate(ms){
+  if(!ms) return t("unlimited");
+  try{
+    return new Intl.DateTimeFormat(lang === "fa" ? "fa-IR" : "en-GB",
+      {day:"numeric", month:"long", year:"numeric"}).format(new Date(ms));
+  }catch(e){ return new Date(ms).toLocaleDateString(); }
+}
+function fmtTime(ms){
+  if(!ms) return t("never");
+  try{
+    return new Intl.DateTimeFormat(lang === "fa" ? "fa-IR" : "en-GB",
+      {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"}).format(new Date(ms));
+  }catch(e){ return new Date(ms).toLocaleString(); }
+}
+function daysRemaining(){
+  if(!state.expireSec) return null;
+  return Math.ceil((state.expireSec * 1000 - Date.now()) / 86400000);
+}
+
+const CIRC = 540.35;
+let shownPct = 0, pctAnim = null;
+function animatePct(target){
+  cancelAnimationFrame(pctAnim);
+  const from = shownPct, start = performance.now(), dur = 1100;
+  const step = now => {
+    const p = Math.min(1, (now - start) / dur);
+    const eased = 1 - Math.pow(1 - p, 4);
+    shownPct = from + (target - from) * eased;
+    $("pct").textContent = Math.round(shownPct).toLocaleString(lang === "fa" ? "fa-IR" : "en-US");
+    if(p < 1) pctAnim = requestAnimationFrame(step);
+  };
+  pctAnim = requestAnimationFrame(step);
+}
+
+/* Subscription state: blocked (inactive/expired/exhausted) > online > ready */
+function subStatus(){
+  const usedByte = Number(state.downloadByte || 0) + Number(state.uploadByte || 0);
+  const totalByte = Number(state.totalByte || 0);
+  if(state.expireSec && state.expireSec * 1000 <= Date.now())
+    return {key:"expired", blocked:true, label:t("expired"), hint:t("expiredHint")};
+  if(totalByte > 0 && usedByte >= totalByte)
+    return {key:"exhausted", blocked:true, label:t("volumeExhausted"), hint:t("exhaustedHint")};
+  if(!state.enabled)
+    return {key:"inactive", blocked:true, label:t("inactive"), hint:t("inactiveHint")};
+  if(state.isOnline)
+    return {key:"online", blocked:false, label:t("userOnline"), hint:t("onlineHint")};
+  return {key:"ready", blocked:false, label:t("ready"), hint:t("connectHint")};
+}
+
+function render(){
+  const usedByte = Number(state.downloadByte || 0) + Number(state.uploadByte || 0);
+  const totalByte = Number(state.totalByte || 0);
+  const pct = totalByte > 0 ? Math.min(100, usedByte / totalByte * 100) : 0;
+
+  $("ring").style.strokeDashoffset = String(CIRC - CIRC * pct / 100);
+  animatePct(pct);
+  const fill = $("barFill");
+  fill.style.width = pct + "%";
+  fill.classList.toggle("hot", pct >= 85);
+  $("progressBar").setAttribute("aria-valuenow", String(Math.round(pct)));
+
+  const st = subStatus();
+  $("onlineDot").className = "dot" + (st.key === "online" ? " on" : st.blocked ? " off" : "");
+  $("onlineTx").textContent = st.label;
+  $("enabledTx").textContent = st.blocked ? "" : t("active");
+  $("pillSep").style.display = st.blocked ? "none" : "";
+  const badge = $("statusBadge");
+  badge.textContent = st.blocked ? st.label : t("active");
+  badge.classList.toggle("off", st.blocked);
+  const connectBtn = $("connectBtn");
+  connectBtn.disabled = st.blocked;
+  connectBtn.setAttribute("aria-disabled", st.blocked ? "true" : "false");
+  document.querySelectorAll("[data-add]").forEach(b => { b.disabled = st.blocked; });
+  $("connectLabel").classList.toggle("blocked", st.blocked);
+  $("connectHintTx").textContent = st.hint;
+
+  const expireMs = state.expireSec ? state.expireSec * 1000 : 0;
+  const expireText = state.expireSec ? fmtDate(expireMs) : t("unlimited");
+  $("expireTx").textContent = expireText;
+  $("expire2").textContent = expireText;
+  $("expire3").textContent = expireText;
+
+  const days = daysRemaining();
+  const chip = $("expireChip");
+  chip.classList.remove("warn","bad");
+  let daysText = "";
+  if(days !== null){
+    if(days < 0){ daysText = t("expired"); chip.classList.add("bad"); }
+    else if(days === 0){ daysText = t("lastDay"); chip.classList.add("bad"); }
+    else{
+      daysText = days.toLocaleString(lang === "fa" ? "fa-IR" : "en-US") + " " + t("daysLeft");
+      if(days <= 3) chip.classList.add("warn");
+    }
+  }
+  $("daysLeft").textContent = daysText;
+  $("daysChip").textContent = daysText;
+  $("daysChip").style.display = daysText ? "" : "none";
+
+  $("lastOnline").textContent = state.lastOnlineMs ? fmtTime(state.lastOnlineMs) : t("never");
+  $("lastOnlineChip").textContent = state.lastOnlineMs ? fmtTime(state.lastOnlineMs) : t("never");
+
+  const health = $("healthBadge");
+  const low = pct >= 85 || (days !== null && days <= 3);
+  health.textContent = st.blocked ? st.label : low ? t("lowVolume") : t("healthy");
+  health.classList.toggle("off", st.blocked || low);
+
+  $("connectLabel").textContent = st.blocked ? st.label
+    : t("connectTo") + " " + (app === "happ" ? "Happ" : "v2rayNG");
+  const now = fmtTime(Date.now());
+  $("updatedAt").textContent = t("updated") + " " + now;
+  $("updatedAt2").textContent = now;
+}
+
+function setText(id, value){ if(value !== undefined && value !== null && $(id)) $(id).textContent = value; }
+
+/* ===== Language / theme / accent ===== */
+function applyLang(next){
+  lang = next === "en" ? "en" : "fa";
+  const root = document.documentElement;
+  root.lang = lang;
+  root.dir = lang === "fa" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
+  syncSeg($("langSeg"), "langOpt", lang);
+  store.set("subLang", lang);
+  render();
+}
+function applyTheme(next){
+  const theme = next === "light" ? "light" : "dark";
+  document.documentElement.dataset.theme = theme;
+  document.querySelector('meta[name="theme-color"]').setAttribute("content", theme === "dark" ? "#0b0721" : "#eef0ff");
+  $("themeIc").innerHTML = theme === "dark"
+    ? '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'
+    : '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/>';
+  syncSeg($("themeSeg"), "themeOpt", theme);
+  store.set("subTheme", theme);
+}
+function applyAccent(next){
+  const valid = ["violet","blue","emerald","rose","amber"];
+  const accent = valid.includes(next) ? next : "violet";
+  document.documentElement.dataset.accent = accent;
+  document.querySelectorAll("[data-accent-opt]").forEach(b =>
+    b.classList.toggle("on", b.dataset.accentOpt === accent));
+  store.set("subAccent", accent);
+}
+function syncSeg(seg, key, value){
+  if(!seg) return;
+  seg.dataset.app = value;
+  seg.querySelectorAll("button").forEach(b => {
+    const on = b.dataset[key] === value;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-selected", on ? "true" : "false");
+  });
+}
+
+/* ===== Navigation ===== */
+document.querySelectorAll("nav button[data-p]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("on"));
+    $(btn.dataset.p).classList.add("on");
+    document.querySelectorAll("nav button").forEach(b => b.classList.remove("on"));
+    btn.classList.add("on");
+    buzz(8);
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+});
+
+/* ===== App selection + deep links ===== */
+function setApp(next){
+  app = next === "v2rayng" ? "v2rayng" : "happ";
+  syncSeg($("appSeg"), "app", app);
+  store.set("subApp", app);
+  render();
+}
+document.querySelectorAll("#appSeg button").forEach(b =>
+  b.addEventListener("click", () => { setApp(b.dataset.app); buzz(8); }));
+
+function addToApp(which){
+  const st = subStatus();
+  if(st.blocked){ toast(st.label); buzz(30); return; }
+  const url = which === "happ"
+    ? "happ://add/" + SUB_URL
+    : "v2rayng://install-config?url=" + encodeURIComponent(SUB_URL);
+  buzz(18);
+  window.location.href = url;
+  setTimeout(() => { if(!document.hidden) toast(t("appFallback")); }, 1600);
+}
+$("connectBtn").addEventListener("click", () => addToApp(app));
+document.querySelectorAll("[data-add]").forEach(b =>
+  b.addEventListener("click", () => addToApp(b.dataset.add)));
+
+/* ===== Copy actions ===== */
+$("copySubBtn").addEventListener("click", () => copyText(SUB_URL, t("linkCopied")));
+$("copySubBtn2").addEventListener("click", () => copyText(SUB_URL, t("linkCopied")));
+$("fallbackBtn").addEventListener("click", () => copyText(SUB_URL, t("appFallback")));
+$("copyJsonBtn").addEventListener("click", () => copyText(SUB_JSON_URL, t("linkCopied")));
+$("copyClashBtn").addEventListener("click", () => copyText(SUB_CLASH_URL, t("linkCopied")));
+$("copyIdBtn").addEventListener("click", () => copyText(SUB_ID, t("idCopied")));
+$("subInput").addEventListener("click", e => e.target.select());
+const shareBtn = $("shareBtn");
+if(shareBtn) shareBtn.addEventListener("click", async () => {
+  if(navigator.share){
+    try{ await navigator.share({title:document.title, url:SUB_URL}); return; }catch(e){}
+  }
+  copyText(SUB_URL, t("linkCopied"));
+});
+
+/* ===== Config list: protocol badge, name, search, copy ===== */
+function protoOf(link){
+  const m = /^([a-z0-9+.-]+):\/\//i.exec(link || "");
+  return m ? m[1].toUpperCase().slice(0, 9) : "CFG";
+}
+function nameOf(link, email){
+  const hash = (link || "").split("#")[1];
+  if(hash){ try{ const n = decodeURIComponent(hash).trim(); if(n) return n; }catch(e){} }
+  return email || "Config";
+}
+document.querySelectorAll(".cfg").forEach(row => {
+  const link = row.dataset.link || "";
+  row.querySelector(".proto").textContent = protoOf(link);
+  row.querySelector(".c-name").textContent = nameOf(link, row.dataset.email);
+  row.querySelector(".c-sub").textContent = link;
+  row.dataset.search = (row.querySelector(".c-name").textContent + " " + (row.dataset.email || "") + " " + protoOf(link)).toLowerCase();
+  row.querySelector(".cfg-copy").addEventListener("click", () => copyText(link, t("cfgCopied")));
+});
+const cfgSearch = $("cfgSearch");
+if(cfgSearch) cfgSearch.addEventListener("input", () => {
+  const q = cfgSearch.value.trim().toLowerCase();
+  let visible = 0;
+  document.querySelectorAll(".cfg").forEach(row => {
+    const show = !q || (row.dataset.search || "").includes(q);
+    row.style.display = show ? "" : "none";
+    if(show) visible++;
+  });
+  $("cfgNoResult").hidden = visible !== 0;
+});
+
+/* ===== QR ===== */
+let qrCanvas = null;
+try{
+  if(window.QRious && SUB_URL){
+    qrCanvas = document.createElement("canvas");
+    new QRious({element:qrCanvas, value:SUB_URL, size:392, padding:10,
+      level:"M", foreground:"#171040", background:"#ffffff"});
+    $("qr").appendChild(qrCanvas);
+  }
+}catch(e){ qrCanvas = null; }
+$("dlQrBtn").addEventListener("click", () => {
+  if(!qrCanvas){ toast(t("qrFail")); return; }
+  const a = document.createElement("a");
+  a.href = qrCanvas.toDataURL("image/png");
+  a.download = "subscription-qr.png";
+  document.body.appendChild(a); a.click(); a.remove();
+  toast(t("qrSaved"));
+});
+
+/* ===== Settings controls ===== */
+$("themeBtn").addEventListener("click", () => {
+  applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+  buzz(8);
+});
+document.querySelectorAll("[data-theme-opt]").forEach(b =>
+  b.addEventListener("click", () => applyTheme(b.dataset.themeOpt)));
+document.querySelectorAll("[data-lang-opt]").forEach(b =>
+  b.addEventListener("click", () => applyLang(b.dataset.langOpt)));
+document.querySelectorAll("[data-accent-opt]").forEach(b =>
+  b.addEventListener("click", () => { applyAccent(b.dataset.accentOpt); buzz(8); }));
+
+/* ===== Live refresh (?format=info) ===== */
+async function poll(manual){
+  try{
+    const res = await fetch(window.location.pathname + "?format=info", {headers:{"Accept":"application/json"}});
+    if(!res.ok) return false;
+    const d = await res.json();
+    const pick = (...keys) => { for(const k of keys) if(d[k] !== undefined) return d[k]; };
+    const dl = pick("download","Download"), ul = pick("upload","Upload");
+    const used = pick("used","Used"), remained = pick("remained","Remained"), total = pick("total","Total");
+    setText("dl", dl); setText("dl2", dl);
+    setText("ul", ul); setText("ul2", ul);
+    setText("used", used);
+    setText("remained", remained); setText("remained2", remained); setText("remained3", remained);
+    setText("total", total); setText("total2", total);
+    const db = pick("downloadByte","DownloadByte"), ub = pick("uploadByte","UploadByte"), tb = pick("totalByte","TotalByte");
+    if(db !== undefined) state.downloadByte = Number(db);
+    if(ub !== undefined) state.uploadByte = Number(ub);
+    if(tb !== undefined) state.totalByte = Number(tb);
+    const ex = pick("expire","Expire"); if(ex !== undefined) state.expireSec = Number(ex);
+    const lo = pick("lastOnline","LastOnline"); if(lo !== undefined) state.lastOnlineMs = Number(lo);
+    const on = pick("isOnline","IsOnline"); if(on !== undefined) state.isOnline = !!on;
+    const en = pick("enabled","Enabled"); if(en !== undefined) state.enabled = !!en;
+    render();
+    if(manual) toast(t("refreshed"));
+    return true;
+  }catch(e){ return false; }
+}
+$("refreshBtn").addEventListener("click", async () => {
+  const ic = $("refreshIc");
+  ic.classList.remove("spin"); void ic.getBoundingClientRect(); ic.classList.add("spin");
+  buzz(8);
+  await poll(true);
+});
+setInterval(() => { if(!document.hidden) poll(false); }, 10000);
+document.addEventListener("visibilitychange", () => { if(!document.hidden) poll(false); });
+
+
+/* ===== Premium motion: particles, ripples, tilt ===== */
+const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function burst(x, y, count){
+  if(REDUCED) return;
+  const layer = $("particles"); if(!layer) return;
+  const colors = ["var(--acc)","var(--acc-2)","var(--acc-3)","#fbbf24","#34d399","#fff"];
+  const n = count || 18;
+  for(let i = 0; i < n; i++){
+    const p = document.createElement("span");
+    p.className = "particle";
+    const size = 4 + Math.random() * 6;
+    const ang = Math.random() * Math.PI * 2;
+    const dist = 46 + Math.random() * 96;
+    p.style.cssText = "left:" + x + "px;top:" + y + "px;width:" + size + "px;height:" + size +
+      "px;background:" + colors[i % colors.length] +
+      ";--dx:" + Math.cos(ang) * dist + "px;--dy:" + (Math.sin(ang) * dist - 34) +
+      "px;--dur:" + (0.65 + Math.random() * 0.55) + "s";
+    if(i % 3 === 0) p.style.borderRadius = "2px";
+    layer.appendChild(p);
+    setTimeout(() => p.remove(), 1350);
+  }
+}
+function burstAt(el, count){
+  if(!el) return;
+  const r = el.getBoundingClientRect();
+  burst(r.left + r.width / 2, r.top + r.height / 2, count);
+}
+document.addEventListener("click", e => {
+  const btn = e.target.closest(".btn,.copy-btn,.mini-btn,.icon-btn,.orb-btn,nav button,.sw,.seg button");
+  if(!btn || btn.disabled) return;
+  if(!REDUCED && getComputedStyle(btn).overflow === "hidden"){
+    const r = btn.getBoundingClientRect();
+    const rip = document.createElement("span");
+    rip.className = "ripple";
+    const d = Math.max(r.width, r.height) * 2.1;
+    rip.style.cssText = "width:" + d + "px;height:" + d + "px;left:" + (e.clientX - r.left) + "px;top:" + (e.clientY - r.top) + "px";
+    btn.appendChild(rip);
+    setTimeout(() => rip.remove(), 700);
+  }
+  if(btn.matches("#connectBtn,[data-add]")) burstAt(btn, 30);
+  else if(btn.matches("#copySubBtn,#copySubBtn2,#fallbackBtn,#copyJsonBtn,#copyClashBtn,#copyIdBtn,.cfg-copy,.copy-btn")) burstAt(btn, 16);
+});
+if(!REDUCED && window.matchMedia("(hover:hover) and (pointer:fine)").matches){
+  document.querySelectorAll(".card").forEach(card => {
+    card.addEventListener("pointermove", e => {
+      const r = card.getBoundingClientRect();
+      const rx = ((e.clientY - r.top) / r.height - .5) * -3.2;
+      const ry = ((e.clientX - r.left) / r.width - .5) * 3.2;
+      card.style.transform = "perspective(900px) rotateX(" + rx + "deg) rotateY(" + ry + "deg) translateY(-3px)";
+    });
+    card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+  });
+}
+
+/* ===== Init ===== */
+applyAccent(store.get("subAccent") || "violet");
+applyTheme(store.get("subTheme") || "dark");
+setApp(store.get("subApp") || "happ");
+applyLang(store.get("subLang") || "fa");
+render();
+requestAnimationFrame(() => setTimeout(() => $("skeleton").classList.add("done"), 420));
+setTimeout(() => $("skeleton").remove(), 1600);
+</script>
+</body>
+</html>
