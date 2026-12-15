@@ -1,4 +1,4 @@
-![WantedX Sub preview](preview.webp)
+![WantedX Sub preview](preview.png)
 
 <div align="center">
 
@@ -23,7 +23,7 @@
 
 ## 📸 پیش‌نمایش | Screenshots
 
-![WantedX Sub preview](preview.webp)
+![WantedX Sub preview](preview.png)
 
 ---
 
@@ -209,7 +209,7 @@ Clear **Sub Theme Directory** in the panel and save.
 .
 ├── index.html    # تمپلیت اشتراک | subscription template
 ├── install.sh    # نصب تک‌خطی | one-line installer
-├── preview.webp  # preview banner
+├── preview.png  # preview banner
 └── README.md
 ```
 
