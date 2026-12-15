@@ -1,3 +1,5 @@
+![WantedX Sub preview](preview.webp)
+
 <div align="center">
 
 # ✨ تمپلیت اشتراک سنایی WantedX
@@ -21,11 +23,7 @@
 
 ## 📸 پیش‌نمایش | Screenshots
 
-> عکس‌های پیش‌نمایش را اینجا اضافه کنید؛ مثلاً `docs/home.png`، `docs/subscription.png` و `docs/settings.png`.
->
-> Add your screenshots here, e.g. `docs/home.png`, `docs/subscription.png`, and `docs/settings.png`.
-
-<!-- ![Home](docs/home.png) -->
+![WantedX Sub preview](preview.webp)
 
 ---
 
@@ -211,6 +209,7 @@ Clear **Sub Theme Directory** in the panel and save.
 .
 ├── index.html    # تمپلیت اشتراک | subscription template
 ├── install.sh    # نصب تک‌خطی | one-line installer
+├── preview.webp  # preview banner
 └── README.md
 ```
 
