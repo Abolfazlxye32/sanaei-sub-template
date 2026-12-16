@@ -59,7 +59,7 @@
 روی سرور پنل سنایی اجرا کنید:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Abolfazlxye32/sanaei-sub-template/main/install.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/Abolfazlxye32/wantedx-sub-template/main/install.sh | sudo bash
 ```
 
 اسکریپت پوشه `/etc/3x-ui/sub_templates/wantedx` را می‌سازد و `index.html` را آنجا نصب می‌کند.
@@ -69,7 +69,7 @@ curl -fsSL https://raw.githubusercontent.com/Abolfazlxye32/sanaei-sub-template/m
 روی سرور پنل پاسارگاد اجرا کنید:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Abolfazlxye32/sanaei-sub-template/main/install-pasarguard.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/Abolfazlxye32/wantedx-sub-template/main/install-pasarguard.sh | sudo bash
 pasarguard restart
 ```
 
@@ -165,7 +165,7 @@ Everything comes from the panel itself. Usage, expiry, configs, and online statu
 Run this on your Sanaei panel server:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Abolfazlxye32/sanaei-sub-template/main/install.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/Abolfazlxye32/wantedx-sub-template/main/install.sh | sudo bash
 ```
 
 The script creates `/etc/3x-ui/sub_templates/wantedx` and installs `index.html` there.
