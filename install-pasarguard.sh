@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-URL="https://raw.githubusercontent.com/Abolfazlxye32/sanaei-sub-template/main/pasarguard/index.html"
+URL="https://raw.githubusercontent.com/Abolfazlxye32/wantedx-sub-template/main/pasarguard/index.html"
 DIR="/var/lib/pasarguard/templates/subscription"
 if [ "$(id -u)" -ne 0 ]; then echo "Run with sudo"; exit 1; fi
 mkdir -p "$DIR"
