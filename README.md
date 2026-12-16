@@ -1,5 +1,3 @@
-![WantedX Sub preview](preview.png)
-
 <div align="center">
 
 # ✨ تمپلیت اشتراک سنایی WantedX
@@ -23,7 +21,11 @@
 
 ## 📸 پیش‌نمایش | Screenshots
 
-![WantedX Sub preview](preview.png)
+> عکس‌های پیش‌نمایش را اینجا اضافه کنید؛ مثلاً `docs/home.png`، `docs/subscription.png` و `docs/settings.png`.
+>
+> Add your screenshots here, e.g. `docs/home.png`, `docs/subscription.png`, and `docs/settings.png`.
+
+<!-- ![Home](docs/home.png) -->
 
 ---
 
@@ -61,6 +63,24 @@ curl -fsSL https://raw.githubusercontent.com/Abolfazlxye32/sanaei-sub-template/m
 ```
 
 اسکریپت پوشه `/etc/3x-ui/sub_templates/wantedx` را می‌سازد و `index.html` را آنجا نصب می‌کند.
+
+### 🚀 نصب تک‌خطی پاسارگاد | PasarGuard one-line install
+
+روی سرور پنل پاسارگاد اجرا کنید:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Abolfazlxye32/sanaei-sub-template/main/install-pasarguard.sh | sudo bash
+pasarguard restart
+```
+
+اسکریپت تمپلیت را در `/var/lib/pasarguard/templates/subscription/index.html` نصب می‌کند و اگر لازم باشد این دو خط را به `/opt/pasarguard/.env` اضافه می‌کند:
+
+```env
+CUSTOM_TEMPLATES_DIRECTORY="/var/lib/pasarguard/templates/"
+SUBSCRIPTION_PAGE_TEMPLATE="subscription/index.html"
+```
+
+نسخه پاسارگاد از متغیرهای Jinja2 خود پنل (`user.username`، `user.status`، `user.used_traffic`، `user.data_limit`، `user.expire`، `user.online_at`، `links`) استفاده می‌کند؛ اطلاعیه و پشتیبانی از هدرهای `announce` و `support-url` خوانده می‌شوند.
 
 ### ⚙️ قدم بعدی در پنل
 
@@ -208,8 +228,9 @@ Clear **Sub Theme Directory** in the panel and save.
 ```text
 .
 ├── index.html    # تمپلیت اشتراک | subscription template
-├── install.sh    # نصب تک‌خطی | one-line installer
-├── preview.png  # preview banner
+├── install.sh    # نصب تک‌خطی سنایی | Sanaei one-line installer
+├── install-pasarguard.sh  # نصب تک‌خطی پاسارگاد | PasarGuard one-line installer
+├── pasarguard/index.html  # تمپلیت پاسارگاد | PasarGuard template
 └── README.md
 ```
 
