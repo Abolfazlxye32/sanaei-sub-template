@@ -57,6 +57,7 @@ body{
   background-attachment:fixed;
   transition:background .5s var(--ease),color .35s var(--ease);
   overflow-x:hidden;
+[hidden]{display:none!important}
 }
 ::selection{background:var(--acc);color:#fff}
 button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -167,6 +168,7 @@ html[data-theme="light"] .card::before{background:linear-gradient(180deg,rgba(25
 </style>
 <style>
 /* ============ Connect ============ */
+.seg.mini{padding:4px}.seg.mini button{padding:8px 4px;font-size:12.5px}
 .seg{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:5px;border-radius:18px;
   background:var(--surface);border:1px solid var(--stroke)}
 .seg .thumb{position:absolute;top:5px;bottom:5px;width:calc(50% - 5px);border-radius:14px;
@@ -432,7 +434,7 @@ nav button.on svg{animation:iconBounce .55s var(--spring)}
     <span class="logo" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span>
     <span>
       <b>{{if .subTitle}}{{.subTitle}}{{else}}WantedX{{end}}</b>
-      <small data-i18n="brandSub">اشتراک اینترنت شما</small>
+      <small class="ltr num" id="brandUser">{{.sId}}</small>
     </span>
   </div>
   <div class="h-actions">
@@ -489,6 +491,12 @@ nav button.on svg{animation:iconBounce .55s var(--spring)}
       <span id="daysLeft"></span>
     </div>
 
+    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="timeBar" style="margin-top:14px"><i id="timeFill"></i></div>
+    <div class="progress-meta">
+      <span><span data-i18n="timeLeft">زمان باقی‌مانده</span>: <b class="num" id="timeLeftTx">—</b></span>
+      <span id="expireDateTx"></span>
+    </div>
+
     <div class="chips">
       <span class="chip" id="expireChip">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>
@@ -501,18 +509,6 @@ nav button.on svg{animation:iconBounce .55s var(--spring)}
     </div>
   </section>
 
-  <div class="stats">
-    <section class="card rise" style="--i:2">
-      <span class="stat-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
-      <div class="stat-v num" id="dl">{{.download}}</div>
-      <div class="stat-l" data-i18n="download">دانلود</div>
-    </section>
-    <section class="card rise" style="--i:3">
-      <span class="stat-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
-      <div class="stat-v num" id="ul">{{.upload}}</div>
-      <div class="stat-l" data-i18n="upload">آپلود</div>
-    </section>
-  </div>
   </div>
 
   <section class="card rise" style="--i:4">
@@ -730,7 +726,12 @@ nav button.on svg{animation:iconBounce .55s var(--spring)}
     <div class="card-head"><h2 data-i18n="about">درباره اشتراک</h2></div>
     <div class="row">
       <span class="r-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg></span>
-      <div class="r-tx"><div class="r-l" data-i18n="calendar">تقویم پنل</div><div class="r-v">{{.datepicker}}</div></div>
+      <div class="r-tx"><div class="r-l" data-i18n="calendar">تقویم</div><div class="r-v" id="calVal">—</div></div>
+      <div class="seg mini" id="calSeg" role="tablist" aria-label="calendar" style="width:170px;flex:none">
+        <span class="thumb" aria-hidden="true"></span>
+        <button type="button" data-cal-opt="jalali" role="tab"><span data-i18n="jalali">شمسی</span></button>
+        <button type="button" data-cal-opt="gregorian" role="tab"><span data-i18n="gregorian">میلادی</span></button>
+      </div>
     </div>
     <div class="row">
       <span class="r-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="3"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
@@ -741,7 +742,7 @@ nav button.on svg{animation:iconBounce .55s var(--spring)}
     </div>
   </section>
 
-  <p class="footer-note"><span data-i18n="liveNote">اطلاعات هر ۱۰ ثانیه به‌روز می‌شود</span> · <span class="num" id="updatedAt2"></span></p>
+  <p class="footer-note"><span data-i18n="liveNote">اطلاعات به‌صورت خودکار به‌روز می‌شود</span> · <span class="num" id="updatedAt2"></span></p>
 </main>
 </div>
 
@@ -779,7 +780,8 @@ const state = {
   uploadByte: {{.uploadByte}},
   totalByte: {{.totalByte}},
   expireSec: {{.expire}},
-  lastOnlineMs: {{.lastOnline}}
+  lastOnlineMs: {{.lastOnline}},
+  panelCalendar: "{{.datepicker}}"
 };
 let app = "happ";
 let lang = "fa";
@@ -801,12 +803,12 @@ const I18N = {
     noCfg:"کانفیگی نیست",noCfgSub:"هنوز سروری برای این اشتراک ساخته نشده",
     noResult:"چیزی پیدا نشد",noResultSub:"عبارت دیگری را امتحان کن",
     notifTitle:"اعلان‌ها",notifLede:"پیام‌های مهم سرویس و وضعیت اشتراک",
-    announcement:"اطلاعیه",noNotif:"اعلانی نیست",noNotifSub:"همه‌چیز روبه‌راه است",
+    announcement:"اطلاعیه",noNotif:"اطلاعیه‌ای نیست",noNotifSub:"فعلاً اطلاعیه تازه‌ای از طرف سرویس نیست",
     subHealth:"سلامت اشتراک",remainingVol:"حجم باقی‌مانده",contactSupport:"تماس با پشتیبانی",
     settingsTitle:"تنظیمات",settingsLede:"ظاهر صفحه را به سلیقه خودت تنظیم کن",
     appearance:"ظاهر",dark:"تیره",light:"روشن",accent:"رنگ اصلی",
     accentHint:"روی گوشی تو ذخیره می‌شود",about:"درباره اشتراک",
-    calendar:"تقویم پنل",subId:"شناسه اشتراک",liveNote:"اطلاعات هر ۱۰ ثانیه به‌روز می‌شود",
+    calendar:"تقویم",jalali:"شمسی",gregorian:"میلادی",subId:"شناسه اشتراک",liveNote:"اطلاعات به‌صورت خودکار به‌روز می‌شود",
     navHome:"خانه",navSub:"اشتراک",navNotif:"اعلان",navSettings:"تنظیمات",
     online:"آنلاین",userOnline:"کاربر آنلاین است",ready:"آماده برای اتصال",active:"فعال",inactive:"غیرفعال",volumeExhausted:"حجم تمام شده",inactiveHint:"این اشتراک غیرفعال است؛ برای فعال‌سازی با پشتیبانی تماس بگیر",expiredHint:"این اشتراک منقضی شده است؛ برای تمدید با پشتیبانی تماس بگیر",exhaustedHint:"حجم این اشتراک تمام شده است؛ برای افزایش حجم با پشتیبانی تماس بگیر",onlineHint:"اتصال شما همین حالا فعال است",
     unlimited:"نامحدود",never:"—",expired:"منقضی شده",
@@ -814,7 +816,7 @@ const I18N = {
     cfgCopied:"کانفیگ کپی شد",idCopied:"شناسه کپی شد",
     appFallback:"اگه اپ باز نشد، لینک رو کپی کن و از کلیپ‌بورد Import کن",
     qrSaved:"QR ذخیره شد",qrFail:"QR ساخته نشد؛ لینک را کپی کن",
-    refreshed:"به‌روز شد",daysLeft:"روز مانده",lastDay:"روز آخر",
+    refreshed:"به‌روز شد",daysLeft:"روز مانده",timeLeft:"زمان باقی‌مانده",noExpiry:"بدون انقضا",lastDay:"روز آخر",
     healthy:"سالم",lowVolume:"حجم کم",updated:"به‌روزرسانی"},
   en:{brandSub:"Your internet subscription",refresh:"Refresh",theme:"Theme",
     homeTitle:"My Subscription",homeLede:"Your volume and connection, live",
@@ -832,12 +834,12 @@ const I18N = {
     noCfg:"No configs",noCfgSub:"No server has been created for this subscription yet",
     noResult:"Nothing found",noResultSub:"Try a different search",
     notifTitle:"Notifications",notifLede:"Service messages and subscription status",
-    announcement:"Announcement",noNotif:"No notifications",noNotifSub:"Everything is fine",
+    announcement:"Announcement",noNotif:"No announcements",noNotifSub:"There is no new announcement from the service yet",
     subHealth:"Subscription health",remainingVol:"Remaining volume",contactSupport:"Contact support",
     settingsTitle:"Settings",settingsLede:"Make the page look the way you like",
     appearance:"Appearance",dark:"Dark",light:"Light",accent:"Accent color",
     accentHint:"Saved on your phone",about:"About this subscription",
-    calendar:"Panel calendar",subId:"Subscription ID",liveNote:"Data refreshes every 10 seconds",
+    calendar:"Calendar",jalali:"Jalali",gregorian:"Gregorian",subId:"Subscription ID",liveNote:"Data refreshes automatically",
     navHome:"Home",navSub:"Subscription",navNotif:"Alerts",navSettings:"Settings",
     online:"Online",userOnline:"User is online",ready:"Ready to connect",active:"Active",inactive:"Inactive",volumeExhausted:"Volume exhausted",inactiveHint:"This subscription is inactive; contact support to reactivate it",expiredHint:"This subscription has expired; contact support to renew it",exhaustedHint:"This subscription has run out of volume; contact support to top up",onlineHint:"Your connection is active right now",
     unlimited:"Unlimited",never:"—",expired:"Expired",
@@ -845,7 +847,7 @@ const I18N = {
     cfgCopied:"Config copied",idCopied:"ID copied",
     appFallback:"If the app did not open, copy the link and Import from clipboard",
     qrSaved:"QR saved",qrFail:"QR unavailable; copy the link instead",
-    refreshed:"Updated",daysLeft:"days left",lastDay:"Last day",
+    refreshed:"Updated",daysLeft:"days left",timeLeft:"Time remaining",noExpiry:"No expiry",lastDay:"Last day",
     healthy:"Healthy",lowVolume:"Low volume",updated:"Updated"}
 };
 const t = k => (I18N[lang] && I18N[lang][k]) || I18N.fa[k] || k;
@@ -878,17 +880,19 @@ async function copyText(text, msg){
   return ok;
 }
 
+let calendar = store.get("wx-cal") || (String(state.panelCalendar||"").toLowerCase().includes("greg") ? "gregorian" : "jalali");
+function calLocale(){ return calendar === "jalali" ? (lang === "fa" ? "fa-IR" : "en-u-ca-persian") : (lang === "fa" ? "fa-IR-u-ca-gregory" : "en-GB"); }
 function fmtDate(ms){
   if(!ms) return t("unlimited");
   try{
-    return new Intl.DateTimeFormat(lang === "fa" ? "fa-IR" : "en-GB",
+    return new Intl.DateTimeFormat(calLocale(),
       {day:"numeric", month:"long", year:"numeric"}).format(new Date(ms));
   }catch(e){ return new Date(ms).toLocaleDateString(); }
 }
 function fmtTime(ms){
   if(!ms) return t("never");
   try{
-    return new Intl.DateTimeFormat(lang === "fa" ? "fa-IR" : "en-GB",
+    return new Intl.DateTimeFormat(calLocale(),
       {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"}).format(new Date(ms));
   }catch(e){ return new Date(ms).toLocaleString(); }
 }
@@ -973,6 +977,15 @@ function render(){
     }
   }
   $("daysLeft").textContent = daysText;
+  const tf = $("timeFill");
+  if(days === null){ tf.style.width = "100%"; $("timeLeftTx").textContent = t("noExpiry"); }
+  else if(days < 0){ tf.style.width = "0%"; tf.classList.add("hot"); $("timeLeftTx").textContent = t("expired"); }
+  else{
+    tf.style.width = Math.min(100, Math.max(2, days / 30 * 100)) + "%";
+    tf.classList.toggle("hot", days <= 3);
+    $("timeLeftTx").textContent = daysText;
+  }
+  $("expireDateTx").textContent = state.expireSec ? expireText : "";
   $("daysChip").textContent = daysText;
   $("daysChip").style.display = daysText ? "" : "none";
 
@@ -987,6 +1000,7 @@ function render(){
   $("connectLabel").textContent = st.blocked ? st.label
     : t("connectTo") + " " + (app === "happ" ? "Happ" : "v2rayNG");
   const now = fmtTime(Date.now());
+  $("calVal").textContent = t(calendar);
   $("updatedAt").textContent = t("updated") + " " + now;
   $("updatedAt2").textContent = now;
 }
@@ -1144,6 +1158,14 @@ document.querySelectorAll("[data-theme-opt]").forEach(b =>
   b.addEventListener("click", () => applyTheme(b.dataset.themeOpt)));
 document.querySelectorAll("[data-lang-opt]").forEach(b =>
   b.addEventListener("click", () => applyLang(b.dataset.langOpt)));
+function applyCalendar(next){
+  calendar = next === "gregorian" ? "gregorian" : "jalali";
+  store.set("wx-cal", calendar);
+  syncSeg($("calSeg"), "calOpt", calendar);
+  render();
+}
+document.querySelectorAll("[data-cal-opt]").forEach(b =>
+  b.addEventListener("click", () => applyCalendar(b.dataset.calOpt)));
 document.querySelectorAll("[data-accent-opt]").forEach(b =>
   b.addEventListener("click", () => { applyAccent(b.dataset.accentOpt); buzz(8); }));
 
@@ -1242,6 +1264,7 @@ if(!REDUCED && window.matchMedia("(hover:hover) and (pointer:fine)").matches){
 applyAccent(store.get("subAccent") || "violet");
 applyTheme(store.get("subTheme") || "dark");
 setApp(store.get("subApp") || "happ");
+syncSeg($("calSeg"), "calOpt", calendar);
 applyLang(store.get("subLang") || "fa");
 render();
 requestAnimationFrame(() => setTimeout(() => $("skeleton").classList.add("done"), 420));
