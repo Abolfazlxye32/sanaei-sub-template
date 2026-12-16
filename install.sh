@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Sanaei (3x-ui) subscription template installer
 # One-line install:
-#   curl -fsSL https://raw.githubusercontent.com/Abolfazlxye32/sanaei-sub-template/main/install.sh | sudo bash
+#   curl -fsSL https://raw.githubusercontent.com/Abolfazlxye32/wantedx-sub-template/main/install.sh | sudo bash
 set -euo pipefail
 
-REPO="Abolfazlxye32/sanaei-sub-template"
+REPO="Abolfazlxye32/wantedx-sub-template"
 BRANCH="main"
 DEST_DIR="/etc/3x-ui/sub_templates/wantedx"
 RAW_URL="https://raw.githubusercontent.com/${REPO}/${BRANCH}/index.html"
